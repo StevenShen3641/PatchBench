@@ -72,8 +72,8 @@ class InferCommand(StageCommand):
     def add_arguments(self, parser: argparse.ArgumentParser) -> None:
         super().add_arguments(parser)
         parser.add_argument("--effort", choices=EFFORT_LEVELS, default=DEFAULT_EFFORT,
-                            help="Claude Code's effort level (default: %(default)s); "
-                                 "OpenHands and Codex keep their own setting")
+                            help="Reasoning effort level for every agent "
+                                 "(default: %(default)s)")
 
     def make_stage(self, args: argparse.Namespace) -> Inference:
         return Inference(effort=args.effort)

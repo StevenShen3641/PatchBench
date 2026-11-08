@@ -56,7 +56,7 @@ class CodexHarness(AgentHarness):
             "exec",
             "--json",
             "--model", self.model_name,
-            "--config", 'model_reasoning_effort="medium"',
+            "--config", f'model_reasoning_effort="{self.effort}"',
             "--config", 'web_search="disabled"',
             "--cd", self.repo_folder,
             "--sandbox", "danger-full-access",

@@ -59,7 +59,7 @@ class AgentHarness(ABC):
                  out_base: str, log_dir: str, effort: str = DEFAULT_EFFORT) -> None:
         self.model_name = model_name
         self.task_id = task_id
-        #: Effort level for agents that take one (Claude Code).
+        # Reasoning effort level, passed on to the agent as given.
         self.effort = effort
         self.repo_folder = os.path.abspath(repo_folder)
         self.out_base = out_base

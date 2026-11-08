@@ -70,7 +70,7 @@ class OpenhandsHarness(AgentHarness):
                                         stdin=subprocess.PIPE, text=True, env=env,
                                         pass_fds=(report_w,), **self.as_agent())
         os.close(report_w)
-        conversation.stdin.write(json.dumps({"model_name": self.model_name,
+        conversation.stdin.write(json.dumps({"model_name": self.model_name, "effort": self.effort,
                                              "repo_folder": self.repo_folder, "prompt": prompt}))
         conversation.stdin.close()
 
@@ -133,7 +133,7 @@ class FileEditorTool(StockFileEditorTool):
 def run_conversation() -> None:
     """The conversation itself, run as the agent's user (see ``OpenhandsHarness.invoke``).
 
-    Reads the model, checkout and prompt as JSON on stdin. After every event it
+    Reads the model, effort level, checkout and prompt as JSON on stdin. After every event it
     reports the spend so far, and each file a ``file_editor`` command wrote, one
     JSON object per line on ``PATCHBENCH_REPORT_FD``.
     """
@@ -147,7 +147,7 @@ def run_conversation() -> None:
     llm = LLM(
         model=MODEL_MAPPINGS.get(job["model_name"], job["model_name"]),
         api_key=key,
-        reasoning_effort="medium"
+        reasoning_effort=job["effort"],
     )
     tools = get_default_tools(enable_browser=False)
     register_tool(FileEditorTool.name, FileEditorTool)  # replaces the stock file_editor
