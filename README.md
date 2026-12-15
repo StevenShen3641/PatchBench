@@ -4,6 +4,7 @@
 
 [![ArXiv](https://img.shields.io/badge/arXiv-2609.04075-b31b1b?style=flat&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.04075)
 [![HuggingFace](https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?style=flat&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/ai-sec-lab/PatchBench)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-PatchBench-2ea44f?style=flat&logo=github&logoColor=white)](https://patchbench.github.io)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 </div>
@@ -184,11 +185,13 @@ Columns in `results/`.
 
 ## Cite
 ```latex
-@misc{shen2026PatchBench,
-  title = {{{PatchBench}}: Evaluating {{AI}} Agents for Vulnerability Patching},
-  author = {Shen, Chihao and Li, Jiacheng and Mahajan, Aastha and Tian, Jeffery Siyuan and Kwon, Yonghwi and Chen, Yizheng},
-  year = 2026,
-  number = {arXiv:2609.04075},
-  eprint = {2609.04075}
+@misc{shen2026patchbenchevaluatingaiagents,
+      title={PatchBench: Evaluating AI Agents for Vulnerability Patching}, 
+      author={Chihao Shen and Jiacheng Li and Aastha Mahajan and Jeffery Siyuan Tian and Yonghwi Kwon and Yizheng Chen},
+      year={2026},
+      eprint={2609.04075},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2609.04075}, 
 }
 ```
